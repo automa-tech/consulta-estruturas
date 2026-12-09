@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="theme-color" content="#173451">
+
+  <meta name="apple-mobile-web-app-capable"
+        content="yes">
+
+  <meta name="apple-mobile-web-app-status-bar-style"
+        content="default">
+
+  <meta name="description"
+        content="Sistema de Consulta de Estruturas - Spiltag">
+
+  <title>Consulta de Estruturas - Spiltag</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+</head>
+
+<body>
+
+  <!-- CABEÇALHO -->
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+
+      <img
+        src="./logo.png"
+        alt="Spiltag"
+        class="logo"
+      >
+
+      <h1>Sistema de Consulta de Estruturas</h1>
+
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- TELA INICIAL -->
+
+    <section id="telaInicial" class="tela">
+
+      <div class="introducao">
+        <h2>Consultar estrutura</h2>
+
+        <p>
+          Leia o QR Code da etiqueta ou informe
+          o código completo do produto.
+        </p>
+      </div>
+
+
+      <!-- LEITOR DE QR CODE -->
+
+      <button
+        id="btnLerQR"
+        class="botao botao-qr"
+        type="button"
+      >
+
+        <svg
+          class="icone-qr"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="6" height="6" rx="1"/>
+          <rect x="15" y="3" width="6" height="6" rx="1"/>
+          <rect x="3" y="15" width="6" height="6" rx="1"/>
+          <path d="M15 15h3v3h3v3h-6z"/>
+          <path d="M12 3v6M3 12h6M12 15v6M15 12h6"/>
+        </svg>
+
+        <span>LER QR CODE</span>
+
+        <small>Utilizar câmera do celular</small>
+
+      </button>
+
+
+      <div class="separador">
+        <span></span>
+        <strong>OU</strong>
+        <span></span>
+      </div>
+
+
+      <!-- CONSULTA MANUAL -->
+
+      <form id="formConsulta" class="formulario">
+
+        <label for="codigoProduto">
+          Código do produto
+        </label>
+
+        <input
+          id="codigoProduto"
+          name="codigoProduto"
+          type="text"
+          placeholder="Digite o código completo"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          enterkeyhint="search"
+          required
+        >
+
+        <button
+          id="btnConsultar"
+          class="botao botao-primario"
+          type="submit"
+        >
+          CONSULTAR ESTRUTURA
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- TELA DA CÂMERA -->
+
+    <section id="telaCamera" class="tela" hidden>
+
+      <div class="introducao">
+        <h2>Leitura de QR Code</h2>
+
+        <p>
+          Posicione o QR Code da etiqueta
+          dentro da área de leitura.
+        </p>
+      </div>
+
+      <div id="leitorQR" class="leitor-qr"></div>
+
+      <button
+        id="btnCancelarCamera"
+        class="botao botao-secundario"
+        type="button"
+      >
+        CANCELAR
+      </button>
+
+    </section>
+
+
+    <!-- CARREGAMENTO -->
+
+    <section
+      id="telaCarregamento"
+      class="tela carregamento"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+
+      <div class="spinner"></div>
+
+      <h2>Consultando estrutura...</h2>
+
+      <p>Aguarde um momento.</p>
+
+    </section>
+
+
+    <!-- TELA DE RESULTADOS -->
+
+    <section id="telaResultado" class="tela" hidden>
+
+      <article class="cartao produto">
+
+        <div class="titulo-cartao">
+          IDENTIFICAÇÃO DO PRODUTO
+        </div>
+
+        <div class="cartao-conteudo">
+
+          <div class="campo">
+            <span class="rotulo">
+              Código do produto
+            </span>
+
+            <strong id="resultadoCodigo"
+                    class="codigo-destaque">
+            </strong>
+          </div>
+
+          <div class="campo">
+            <span class="rotulo">
+              Descrição do produto
+            </span>
+
+            <strong id="resultadoDescricao"></strong>
+          </div>
+
+          <div class="campo campo-peso">
+            <span class="rotulo">
+              Peso líquido unitário
+            </span>
+
+            <strong id="resultadoPeso"
+                    class="peso-destaque">
+            </strong>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- COMPONENTES -->
+
+      <div class="cabecalho-estrutura">
+
+        <h2>ESTRUTURA DO PRODUTO</h2>
+
+        <span id="quantidadeComponentes"></span>
+
+      </div>
+
+      <div id="listaComponentes"
+           class="lista-componentes">
+      </div>
+
+
+      <!-- TOTAL DA COMPOSIÇÃO -->
+
+      <div id="cartaoTotal" class="cartao-total">
+
+        <span>Total da composição</span>
+
+        <strong id="totalPercentual"></strong>
+
+      </div>
+
+
+      <!-- AVISOS DA ESTRUTURA -->
+
+      <div id="avisosEstrutura"
+           class="avisos-estrutura"
+           role="status"
+           aria-live="polite">
+      </div>
+
+
+      <button
+        id="btnNovaConsulta"
+        class="botao botao-primario"
+        type="button"
+      >
+        NOVA CONSULTA
+      </button>
+
+    </section>
+
+
+    <!-- MENSAGENS DO SISTEMA -->
+
+    <div
+      id="mensagemSistema"
+      class="mensagem-sistema"
+      role="alert"
+      hidden
+    >
+
+      <div class="mensagem-conteudo">
+
+        <h3 id="mensagemTitulo"></h3>
+
+        <p id="mensagemTexto"></p>
+
+        <button
+          id="btnFecharMensagem"
+          class="botao botao-primario"
+          type="button"
+        >
+          OK
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- BIBLIOTECA DE LEITURA DE QR CODE -->
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"
+    defer>
+  </script>
+
+
+  <!-- FUNCIONAMENTO DO SISTEMA -->
+
+  <script src="./app.js" defer></script>
+
+</body>
+</html>
